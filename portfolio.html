@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>P Punith Kumar • Portfolio</title>
+  <meta name="description" content="P Punith Kumar — Full Stack Developer specializing in Python and Agile methodologies. Portfolio and contact."/>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; --radius:14px; --glass-2: rgba(255,255,255,0.03);
+    }
+    [data-theme="light"]{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#5b6b78; --accent:#0f766e; --glass: rgba(10,10,10,0.03); --glass-2: rgba(10,10,10,0.02);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg), #081022 80%); color:#e6eef6; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; padding:32px 20px;
+      display:flex; justify-content:center;
+    }
+    .wrap{max-width:var(--maxw); width:100%}
+    header{
+      display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .avatar{
+      width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#3dd9b0);
+      display:flex; align-items:center; justify-content:center; font-weight:700; color:#052023; font-size:18px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+    }
+    .title h1{margin:0; font-size:18px; letter-spacing:0.2px}
+    .title p{margin:0; font-size:13px; color:var(--muted)}
+
+    nav{display:flex; gap:10px; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; font-size:14px; padding:6px 10px; border-radius:8px}
+    nav a:hover{background:var(--glass); color:var(--accent)}
+
+    .btn{
+      background:transparent; color:var(--accent); border:1px solid rgba(255,255,255,0.07);
+      padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600; font-size:13px;
+    }
+
+    main{display:grid; grid-template-columns: 1fr 380px; gap:22px; align-items:start}
+    @media (max-width:980px){ main{grid-template-columns:1fr; padding-bottom:28px} .right{order:2} .left{order:1} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:18px; box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border:1px solid var(--glass-2);
+    }
+
+    /* LEFT COLUMN */
+    .hero{display:flex; gap:18px; align-items:center}
+    .hero .intro{flex:1}
+    .hero h2{margin:0 0 8px 0; font-size:22px}
+    .hero p.lead{margin:0; color:var(--muted)}
+    .cta-row{display:flex; gap:10px; margin-top:12px}
+
+    .section{margin-top:18px}
+    .section h3{margin:0 0 12px 0; font-size:16px; letter-spacing:0.2px}
+    .skills{display:flex; gap:10px; flex-wrap:wrap}
+    .skill{
+      background:var(--glass); padding:8px 10px; border-radius:10px; font-size:13px; color:var(--muted);
+    }
+
+    .timeline{display:flex; flex-direction:column; gap:12px}
+    .item{padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .item h4{margin:0 0 6px 0; font-size:15px}
+    .item p{margin:0; color:var(--muted); font-size:14px}
+
+    .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    @media (max-width:700px){ .projects-grid{grid-template-columns:1fr} }
+
+    .p-card{padding:12px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); cursor:pointer}
+    .p-card h4{margin:0 0 6px 0}
+    .p-card p{margin:0; color:var(--muted); font-size:13px}
+
+    /* RIGHT COLUMN */
+    .right .card{position:sticky; top:26px}
+    .contact-list{display:flex; flex-direction:column; gap:10px}
+    .contact-row{display:flex; gap:10px; align-items:center}
+    .chip{background:var(--glass); padding:10px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; color:var(--muted);}
+    .stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
+    .stat{padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent); text-align:center}
+    .stat h4{margin:0; font-size:18px}
+    .stat p{margin:4px 0 0 0; color:var(--muted); font-size:13px}
+
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* modal */
+    .modal-backdrop{position:fixed; inset:0; display:none; background:rgba(2,6,23,0.6); align-items:center; justify-content:center; z-index:60}
+    .modal{width:min(820px,95%); max-height:86vh; overflow:auto; background:var(--card); padding:18px; border-radius:12px}
+    .close{float:right; cursor:pointer; border:none; background:transparent; color:var(--muted); font-size:18px}
+
+    /* mini animations */
+    .fade-up{transform:translateY(6px); opacity:0; transition:all .45s cubic-bezier(.2,.9,.3,1)}
+    .inview{transform:none; opacity:1}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    a.link{color:var(--accent); text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">PP</div>
+        <div class="title">
+          <h1>P PUNITH KUMAR</h1>
+          <p>Full Stack Developer — Python • Django • React • Agile</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn" title="Toggle theme">Toggle</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="card hero">
+          <div class="intro">
+            <h2>Hello — I'm P Punith Kumar</h2>
+            <p class="lead">Software Developer proficient in Full-Stack development, Agile methodologies, Python (Django), React, and data analysis. Passionate about building performant web apps and learning new technologies.</p>
+            <div class="cta-row">
+              <a class="btn" href="mailto:kpunith675@gmail.com">Email Me</a>
+              <button class="btn" id="downloadResume">Download Resume</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="about" class="card section fade-up">
+          <h3>Summary</h3>
+          <p class="muted">Software Developer proficient in multiple programming languages and development tools. Experienced in Full-Stack development, Agile methodologies, OOP, and Data Structures. Adaptable and collaborative — eager to contribute as a Python Full Stack Developer.</p>
+        </div>
+
+        <div id="skills" class="card section fade-up">
+          <h3>Technical Skills</h3>
+          <div class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Django</div>
+            <div class="skill">React</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">HTML / CSS</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Bootstrap</div>
+            <div class="skill">Data Analysis</div>
+            <div class="skill">AI basics</div>
+            <div class="skill">C++</div>
+          </div>
+        </div>
+
+        <div class="card section fade-up">
+          <h3>Internships</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Inventeron Technologies — Intern (Apr 2024)</h4>
+              <p class="muted">
+                • Learned Python concepts and implemented projects.<br>
+                • Developed face recognition code and addressed security issues by obfuscating code and fixing critical errors.<br>
+                • Created Excel report generation tools for fee payments with visual data analysis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="card section fade-up">
+          <h3>Personal Projects</h3>
+          <div class="projects-grid">
+            <div class="p-card" data-title="Bakery Management System" data-desc="Python, HTML, CSS, JavaScript, Django — Implemented voice command accessibility, PWA features, and reporting.">
+              <h4>Bakery Management System</h4>
+              <p class="muted">Python, Django, PWA, voice commands; improved accessibility and offline support.</p>
+            </div>
+            <div class="p-card" data-title="Food Ordering Web App" data-desc="HTML, CSS, JavaScript, PHP — Integrated Sanity CMS for dynamic content management.">
+              <h4>Food Ordering Web Application</h4>
+              <p class="muted">Frontend + CMS integration (Sanity) for dynamic content and improved content management workflow.</p>
+            </div>
+            <div class="p-card" data-title="Face Recognition (Intern Project)" data-desc="Python — Face recognition implementation and security hardening.">
+              <h4>Face Recognition</h4>
+              <p class="muted">Built during internship — focused on performance and security improvements.</p>
+            </div>
+            <div class="p-card" data-title="Excel Reporting Tool" data-desc="Python — Generates Excel reports and visual analysis for fee payments.">
+              <h4>Excel Reporting Tool</h4>
+              <p class="muted">Automates report creation with charts to help business decision-making.</p>
+            </div>
+          </div>
+          <p style="margin-top:12px;color:var(--muted);font-size:13px">Click a project card to view details.</p>
+        </div>
+
+        <div class="card section fade-up">
+          <h3>Certificates</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Python Full Stack — Pentagon Space</h4>
+              <p class="muted">Sep 2024 — Mar 2025</p>
+            </div>
+            <div class="item">
+              <h4>Java Programming — Infosys Springboard</h4>
+              <p class="muted">Feb 2025 — Mar 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section fade-up">
+          <h3>Education</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Master of Computer Applications — Dayananda Sagar College (Bangalore University)</h4>
+              <p class="muted">Dec 2024 – Pursuing</p>
+            </div>
+            <div class="item">
+              <h4>Bachelor of Computer Applications — Bangalore Institute of Management Studies (Bangalore University)</h4>
+              <p class="muted">Sep 2021 – Jun 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="muted">
+          Built with ❤️ • P PUNITH KUMAR
+        </footer>
+      </section>
+
+      <aside class="right">
+        <div class="card">
+          <h3>Contact</h3>
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="chip">📧 <a class="link" href="mailto:kpunith675@gmail.com">kpunith675@gmail.com</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="chip">🔗 <a class="link" href="https://portfolio-five-sigma-88.vercel.app/" target="_blank" rel="noopener">Portfolio (live)</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="chip">📱 6363398129</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h4 style="margin:0 0 6px 0">Quick stats</h4>
+            <div class="stat-grid">
+              <div class="stat">
+                <h4>Full-Stack</h4>
+                <p class="muted">Python • React • Django</p>
+              </div>
+              <div class="stat">
+                <h4>Agile</h4>
+                <p class="muted">Sprint-driven delivery</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 6px 0">Download</h4>
+            <button class="btn" id="resumeBtn">Download PDF</button>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">Open the resume PDF (if deployed, replace the path in the code with your hosted PDF URL).</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Availability</h3>
+          <p class="muted">Open to internships and full-time opportunities in Full Stack / Python roles. Based in Bangalore, India.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="mailto:kpunith675@gmail.com">Let's talk</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal card" role="document">
+      <button class="close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // theme toggle (persist to localStorage)
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const stored = localStorage.getItem('theme');
+      if(stored === 'light') root.setAttribute('data-theme','light');
+      btn.addEventListener('click', ()=>{
+        if(root.getAttribute('data-theme') === 'light'){
+          root.removeAttribute('data-theme'); localStorage.removeItem('theme'); 
+        } else {
+          root.setAttribute('data-theme','light'); localStorage.setItem('theme','light');
+        }
+      });
+    })();
+
+    // simple reveal on scroll
+    const observers = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries)=> {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('inview');
+      });
+    }, {threshold:0.08});
+    observers.forEach(o=>io.observe(o));
+
+    // project modal
+    document.querySelectorAll('.p-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const title = card.dataset.title || card.querySelector('h4').innerText;
+        const desc = card.dataset.desc || card.querySelector('p').innerText;
+        const content = `
+          <h2 style="margin:0 0 8px 0">${title}</h2>
+          <p style="color:var(--muted);margin:0 0 12px 0">${desc}</p>
+          <p class="muted">Technologies: Python, Django, HTML, CSS, JavaScript, React, PHP (varies per project).</p>
+          <div style="margin-top:12px"><strong>Highlights:</strong>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li>Implemented voice-command accessibility and PWA features for Bakery Management System.</li>
+              <li>Integrated Sanity CMS for Food Ordering app to enable non-technical content updates.</li>
+              <li>Worked on face recognition and security hardening during internship.</li>
+            </ul>
+          </div>
+          <div style="margin-top:14px;text-align:right">
+            <button class="btn" id="modalCloseBtn">Close</button>
+          </div>
+        `;
+        document.getElementById('modalContent').innerHTML = content;
+        const backdrop = document.getElementById('modalBackdrop');
+        backdrop.style.display = 'flex';
+        backdrop.setAttribute('aria-hidden','false');
+
+        // close
+        document.getElementById('modalCloseBtn')?.addEventListener('click', ()=> {
+          backdrop.style.display = 'none';
+          backdrop.setAttribute('aria-hidden','true');
+        });
+      });
+    });
+
+    // close x
+    document.getElementById('modalClose').addEventListener('click', ()=> {
+      document.getElementById('modalBackdrop').style.display = 'none';
+      document.getElementById('modalBackdrop').setAttribute('aria-hidden','true');
+    });
+
+    // Download resume: this is a helper. Replace 'resume.pdf' with hosted URL or a path.
+    function downloadFileFromPath(path){
+      const a = document.createElement('a');
+      a.href = path;
+      a.download = '';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // The uploaded resume in your environment is at /mnt/data/... if using local deployment you can set that path.
+    // For local preview this will open a "not found" until you replace with an actual path or host the PDF.
+    const resumePathFallback = 'P PUNITH KUMAR Resume.pdf'; // <- change to your file name / hosted url
+    document.getElementById('resumeBtn').addEventListener('click', ()=> downloadFileFromPath(resumePathFallback));
+    document.getElementById('downloadResume').addEventListener('click', ()=> downloadFileFromPath(resumePathFallback));
+
+    // smooth scrolling for nav internal links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // small accessibility: escape to close modal
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        const b = document.getElementById('modalBackdrop');
+        if(b.style.display === 'flex'){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
+      }
+    });
+
+  </script>
+</body>
+</html>

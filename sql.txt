@@ -1,0 +1,95 @@
+create database sql_practise;
+
+use sql_practise;
+
+create table Departments (
+     dept_id int primary key,
+     dept_name varchar(50)
+);
+
+create table Employees (
+      emp_id int primary key,
+	  emp_name varchar(50),
+      dept_id int,
+      manager_id int,
+      foreign key(dept_id) references Departments(dept_id)
+);
+
+insert into departments values(1,'HR');
+insert into departments values(2,'IT');
+insert into departments values(3,'Finance');
+insert into departments values(4,'Marketing');
+insert into departments values(5,'Sales');
+
+select*from departments;
+
+insert into employees values(101,'Alice',1,NULL);
+insert into employees values(102,'Bob',2,'101');
+insert into employees values(103,'Charlie',5,'102');
+insert into employees values(104,'David',3,'101');
+insert into employees values(105,'Eve','4','101');
+
+select*from employees;
+
+SELECT d.dept_id, d.dept_name, e.emp_name
+FROM departments d
+LEFT JOIN employees e
+    ON d.dept_id = e.dept_id;
+    
+SELECT d.dept_id, d.dept_name, e.emp_name
+FROM departments d
+RIGHT JOIN employees e
+    ON d.dept_id = e.dept_id;
+
+SELECT d.dept_id, d.dept_name, e.emp_name
+FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id
+
+UNION
+
+SELECT d.dept_id, d.dept_name, e.emp_name
+FROM departments d
+RIGHT JOIN employees e ON d.dept_id = e.dept_id;
+
+create table employee1( empid int primary key, empname varchar(50), managerid int);
+
+insert into employee values(1,'Alice',NULL);
+insert into employee1 values(2,'Bob',1);
+insert into employee1 values(3,'Charlie',2);
+insert into employee1 values(4,'David',2);
+insert into employee1 values(5,'Eva',3);
+
+select*from employee1;
+
+select*from employee1 e1 join employee1 e2 on e1.empid=e2.managerid;
+1 . Find employees and their managers
+Problem : You are given as employee table where each employee may have a manager, write a query to list employees along with their manager names.
+
+Table : Employees
+Empid  Empname  Managerid
+1      Alice      3
+2      Bob        3
+3      Charlie    NULL
+4      David      1
+
+SELECT e.emp_id,
+       e.emp_name AS employee,
+       m.emp_name AS manager
+FROM employees e
+LEFT JOIN employees m
+    ON e.manager_id = m.emp_id;
+    
+2 . Find pairs of employees from the same manager.
+Problem : Find all employee pairs who work under the same manager.
+
+SELECT e1.emp_name AS employee1,
+       e2.emp_name AS employee2,
+       m.emp_name  AS manager
+FROM employees e1
+JOIN employees e2
+    ON e1.manager_id = e2.manager_id
+   AND e1.emp_id < e2.emp_id   -- avoid duplicate and self-pairs
+JOIN employees m
+    ON e1.manager_id = m.emp_id;  
+    
+
